@@ -1,0 +1,51 @@
+﻿@model DL_ApprSystem.Model.CaseStudySolutionDetail
+@{
+
+    Layout = "~/Views/Shared/_ArrLayout.cshtml";
+}
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>TEST PLAYER</title>
+</head>
+<body>
+    <center style="font-display:block;text-underline-position:from-font;color:darkred;">
+        <h4>TEST PLAYER PAGE</h4> <div><input type="button" value="FINAL SUBMIT" id="btnSubmit" /></div>
+    </center>
+    <hr />
+   @*  <center>
+        <div class="row" style="align-items:center;border:thin;color:blueviolet;">
+            <div class="col-md-4" style="align-content:center;">
+                <form asp-action="SaveUser">
+
+                    <form asp-action="SaveUser">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <div class="form-group">
+                            <label asp-for="CaseStudy" class="control-label"></label>
+                            <textarea asp-for="CaseStudy" class="form-control" cols="50" rows="4"></textarea>
+                            <span asp-validation-for="CaseStudy" class="text-danger"></span>
+                        </div>
+                        <div class="form-group">
+                            <input type="radio" asp-for="Soln1" value="Comp1" /> @Model.Soln1<br />
+                            <input type="radio" asp-for="Soln2" value="Comp2" /> @Model.Soln2<br />
+                            <input type="radio" asp-for="Soln3" value="Comp3" /> @Model.Soln3<br />
+                            <input type="radio" asp-for="Soln4" value="Comp4" /> @Model.Soln4<br />
+                            
+
+                           @*  <span asp-validation-for="Gender" class="text-danger"></span> 
+
+                        </div>
+                        <button type="submit" value="NEXT"></button>
+                    </form>
+
+
+
+                </form>
+            </div>
+        </div>
+    </center>*@
+
+</body>
+</html>

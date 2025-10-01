@@ -1,0 +1,35 @@
+﻿@{
+    ViewData["Title"] = "TestPlayer";
+    Layout = "~/Views/Shared/_ArrLayout.cshtml";
+}
+
+<center>
+    <div style="border:0px solid blue;align-items:center;color:green;font-display:block;">
+        <h2>Instruction</h2>
+        <b>
+            📶 Ensure a stable internet connection.
+            <br />
+            🕒 Complete the exam within the given time.
+            <br />
+            🚫 Do not refresh or close the browser.
+            <br />
+            🧍‍♂️ Do not switch tabs or seek help from others.
+            <br />
+            ✅ Click “NEXT” to get new question.
+            <br />
+            ✅ Click “Final Submit” before the time runs out.
+            <br />
+            <br />
+        </b>
+        <form asp-controller="TestPlayer" asp-action="CheckAvaiableAssignment" method="post">
+            <div><input type="submit" value="Proceed To Assessment" class="btn btn-primary" /></div>
+        </form>
+        <br />
+        <br />
+
+        @if (TempData["message"] != null)
+        {
+            <div class="alert alert-warning">@TempData["message"]</div>
+        }
+    </div>
+</center>

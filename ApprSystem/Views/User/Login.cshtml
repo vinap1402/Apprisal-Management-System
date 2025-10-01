@@ -1,0 +1,90 @@
+﻿@model DL_ApprSystem.Model.UserDetail
+
+<!DOCTYPE html>
+
+<html>
+@* <head>
+   @*  <meta name="viewport" content="width=device-width" /> 
+    <title>Login</title>
+</head> *@
+<head>
+    <style>
+        .row {
+            display: flex;
+            justify-content:center;
+            padding: 20px;
+            gap: 5px;
+            flex-direction: column;
+            border-radius: 20px;
+            box-shadow: 5px 10px 15px #0b1d7c;
+            align-items: center;
+            border: thin;
+            color: blueviolet;
+            width:500px;
+            height:200px;
+        }
+    </style>
+    <script type="text/javascript">
+        function ValidateLogin(){
+            debugger;
+            var userid=document.getElementById("UserID").value;
+            var pass=document.getElementById("Password").value;
+
+            if(userid!="" && pass!=""){
+                return true;
+            }
+            alert("UserID and password is required");
+            return false;
+        }
+        
+    </script>
+</head>
+<body>
+
+
+    <center>
+        <div class="row">
+            <center style="font-display:block;text-underline-position:from-font;color:darkred;">
+                <h4>LOGIN PAGE</h4>
+            </center>
+            <div class="col-md-4">
+                <form asp-action="Login" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                  
+                    @* Hidden field *@
+                    <input asp-for="Name" type="hidden" class="form-control"/>
+                    <input asp-for="RoleID" type="hidden" class="form-control"/>
+
+                    <div class="form-group">
+                        <label asp-for="UserID" class="control-label"></label>
+                        <input asp-for="UserID" class="form-control" />
+                        <span asp-validation-for="UserID" class="text-danger"></span>
+                    </div>
+                    <br />
+                    <div class="form-group">
+                        <label asp-for="Password" class="control-label"></label>
+                        <input asp-for="Password" class="form-control" />
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+                    <br />
+                    <div class="form-group">
+                       <input type="submit" value="LOGIN" formaction="/User/Login" class="btn btn-success" />
+                        <input type="submit" id="loginapisrv" value="API LOGIN(SERVER)" formaction="/User/validateUserbyAPIServer" onclick="return ValidateLogin()" class="btn btn-success" />
+                       <input type="submit" id="loginapiclnt" value="API LOGIN(CLIENT)" class="btn btn-success" style="display:none;"/>
+                        @* <input type="submit" id="LOGINWCF" value="LOGIN BY 3RD PARTY" class="btn btn-success" /> *@
+                    </div>
+
+                    <br /><br />
+                    @* <div style="color:green;">@ViewBag.mesaage</div> *@
+                    @if (TempData["message"] != null)
+                    {
+                        <div class="alert alert-warning">@TempData["message"]</div>
+                    }
+
+                    <div style="color:red;">@ViewBag.Error</div>
+                </form>
+            </div>
+        </div>
+    </center>
+</body>
+</html>

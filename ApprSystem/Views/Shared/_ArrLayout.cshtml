@@ -1,0 +1,66 @@
+﻿<!DOCTYPE html>
+
+@{
+    var role = Context.Session.GetString("UserRole");
+    var userName = Context.Session.GetString("UserName");
+}
+
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title</title>
+</head>
+<body>
+    <div style="align-content:center;">
+        <table width="100%">
+            <tr>
+                <td><div><img src="~/images/logo.jpg" height="100px" width="100px"></div></td>
+                <td>
+                    <center>
+                        <div style="color:blue">
+                            <h1>
+                                Appraisal
+                                Management System
+                            </h1>
+                        </div>
+
+                    </center>
+                </td>
+                <td style="align-content:inherit;">
+                    <div style="color:darkred;align-items:inherit;">Login UserName: @userName</div>
+                    <div style="color:darkred;align-items:inherit;"><b>@Html.ActionLink("Logout", "Login", "User")</b></div>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <div>
+        <table cellpadding="6">
+            <tr>
+                <td style="background:#8bc34a;"><b>@Html.ActionLink("HOME", "Index", "User")</b></td>
+                @if (role == "HRM" || role == "Admin")
+                {
+                    <td style="background:#8bc34a"><b>@Html.ActionLink("USER REGISTRATION", "SaveUser", "User")</b></td>
+                }
+                <td style="background:#8bc34a"><b>@Html.ActionLink("CHANGE PASSWORD", "ChangePassword", "User")</b></td>
+                @if (role == "Admin" || role == "PM")
+                {
+                    <td style="background:#8bc34a"><b>@Html.ActionLink("CREATE ASSESSMENT", "CreateAssessment", "Assessment")</b></td>
+                    <td style="background:#8bc34a"><b>@Html.ActionLink("CREATE CASE STUDY", "CreateContent", "Assessment")</b></td>
+                    <td style="background:#8bc34a"><b>@Html.ActionLink("REVIEW CASE", "CreateContent", "Assessment")</b></td>
+                }
+                <td style="background:#8bc34a"><b>@Html.ActionLink("TEST PLAYER", "Index", "TestPlayer")</b></td>
+            </tr>
+        </table>
+    </div>
+
+    <div>
+        @RenderBody()
+    </div>
+
+    <center>
+        <div>Copy Right reserved to Apprisal System Ltd © @DateTime.Now.Year </div>
+    </center>
+</body>
+</html>

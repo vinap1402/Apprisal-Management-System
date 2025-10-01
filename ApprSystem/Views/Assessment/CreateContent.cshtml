@@ -1,0 +1,164 @@
+﻿@model DL_ApprSystem.Model.ViewModel.CaseStudySolutionDetailVM
+
+@{
+    ViewData["Title"] = "CreateContent";
+    Layout = "~/Views/Shared/_ArrLayout.cshtml";
+}
+
+
+<script type="text/javascript">
+    function ValidatecompetencyList(){
+        debugger;
+        const values =[
+        document.getElementById("caseStudy_Comp1").value,
+        document.getElementById("caseStudy_Comp2").value,
+        document.getElementById("caseStudy_Comp3").value,
+        document.getElementById("caseStudy_Comp4").value,
+        ];
+
+        const selected=values.filter(p=>p!=="");
+        const unique=new Set(selected);
+
+        if(selected.length<4){
+            alert("All competency dropdown must be selected");
+            return false;
+        }
+
+        if(unique.size!==4){
+            alert("All competency dropdown must be unique");
+            return false;
+        }
+        return true;
+    }
+
+</script>
+
+<center style="font-display:block;text-underline-position:from-font;color:darkred;">
+    <h2>@(Model.caseStudy.CSID == 0 ? "CREATE CASE STUDY" : "UPDATE CASE STUDY")</h2>
+</center>
+<hr />
+<center>
+    <div class="row" style="align-items:center;border:thin;">
+        <div class="col-md-4" style="align-content:center;color:darkblue;">
+            <form asp-action="CreateContent" asp-controller="Assessment" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                @* Hidden field *@
+                <input asp-for="caseStudy.CSID" type="hidden" />
+
+                <div class="form-group">
+                    <label asp-for="caseStudy.AssessmentID" class="control-label"></label>
+                    <select asp-for="caseStudy.AssessmentID" asp-items="ViewBag.assessmentList" class="form-control"></select>
+                    <span asp-validation-for="caseStudy.AssessmentID" class="text-danger"></span>
+                </div>
+                <br />
+                <div class="form-group">
+                    <label asp-for="caseStudy.CaseStudy" class="control-label"></label>
+                    <textarea asp-for="caseStudy.CaseStudy" class="form-control" cols="50" rows="4"></textarea>
+                    <span asp-validation-for="caseStudy.CaseStudy" class="text-danger"></span>
+                </div>
+                <br />
+                <div class="form-group">
+                    <label asp-for="caseStudy.Soln1" class="control-label"></label>
+                    <input asp-for="caseStudy.Soln1" class="form-control" />
+                    <span asp-validation-for="caseStudy.Soln1" class="text-danger"></span>
+                    <select asp-for="caseStudy.Comp1" asp-items="ViewBag.competencyList" class="form-control"></select>
+                    <span asp-validation-for="caseStudy.Comp1" class="text-danger"></span>
+                </div>
+
+                <br />
+                <div class="form-group">
+                    <label asp-for="caseStudy.Soln2" class="control-label"></label>
+                    <input asp-for="caseStudy.Soln2" class="form-control" />
+                    <span asp-validation-for="caseStudy.Soln2" class="text-danger"></span>
+                    <select asp-for="caseStudy.Comp2" asp-items="ViewBag.competencyList" class="form-control"></select>
+                    <span asp-validation-for="caseStudy.Comp2" class="text-danger"></span>
+                </div>
+                <br />
+
+
+                <div class="form-group">
+                    <label asp-for="caseStudy.Soln3" class="control-label"></label>
+                    <input asp-for="caseStudy.Soln3" class="form-control" />
+                    <span asp-validation-for="caseStudy.Soln3" class="text-danger"></span>
+                    <select asp-for="caseStudy.Comp3" asp-items="ViewBag.competencyList" class="form-control"></select>
+                    <span asp-validation-for="caseStudy.Comp3" class="text-danger"></span>
+                </div>
+                <br />
+
+                <div class="form-group">
+                    <label asp-for="caseStudy.Soln4" class="control-label"></label>
+                    <input asp-for="caseStudy.Soln4" class="form-control" />
+                    <span asp-validation-for="caseStudy.Soln4" class="text-danger"></span>
+                    <select asp-for="caseStudy.Comp4" asp-items="ViewBag.competencyList" class="form-control"></select>
+                    <span asp-validation-for="caseStudy.Comp4" class="text-danger"></span>
+                </div>
+                <br />
+
+                @*  <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="IsReviewed" /> @Html.DisplayNameFor(model => model.IsReviewed)
+                </label>
+            </div> *@
+
+                <div class="form-group">
+                    <input type="submit" value="SUBMIT" onclick="return ValidatecompetencyList()" class="btn btn-secondary" />
+                </div>
+                <br />
+                <br />
+                <div style="color:red;">@ViewBag.Error</div>
+                @if (TempData["Success"] != null)
+                {
+                    <div class="alert alert-success">
+                        <div style="color:green;">
+                            @TempData["Success"]
+                        </div>
+                    </div>
+                }
+            </form>
+            <hr />
+            <h3>Case Study List</h3>
+            @if (Model.caseStudySolutionlst != null && Model.caseStudySolutionlst.Any())
+            {
+                <table border="1" cellspacing="2" cellpadding="2">
+                    <tr>
+                        <th>CSID</th>
+                        <th>CaseStudy</th>
+                        <th style="display:none">AssessmentID</th>
+                        <th style="display:none">Soln1</th>
+                        <th style="display:none">Comp1</th>
+                        <th style="display:none">Soln2</th>
+                        <th style="display:none">Comp2</th>
+                        <th style="display:none">Soln3</th>
+                        <th style="display:none">Comp3</th>
+                        <th style="display:none">Soln4</th>
+                        <th style="display:none">Comp4</th>
+                        <th>IsReviewed</th>
+                    </tr>
+                    @foreach (var item in Model.caseStudySolutionlst)
+                    {
+                        <tr>
+                            <td>@item.CSID</td>
+                            <td>@item.CaseStudy</td>
+                            <td style="display:none">@item.AssessmentID</td>
+                            <td style="display:none">@item.Soln1</td>
+                            <td style="display:none">@item.Comp1</td>
+                            <td style="display:none">@item.Soln2</td>
+                            <td style="display:none">@item.Comp2</td>
+                            <td style="display:none">@item.Soln3</td>
+                            <td style="display:none">@item.Comp3</td>
+                            <td style="display:none">@item.Soln4</td>
+                            <td style="display:none">@item.Comp4</td>
+                            <td>@item.IsReviewed</td>
+                            <td>
+                                @Html.ActionLink("Review", "CreateContent", new { CSID = item.CSID })
+                            </td>
+                        </tr>
+                    }
+                </table>
+            }
+        </div>
+
+    </div>
+</center>
+

@@ -1,0 +1,33 @@
+﻿@{
+    Layout = "~/Views/Shared/_ArrLayout.cshtml";
+    var userName = Context.Session.GetString("UserName");
+}
+
+@* <div>
+    <table>
+        <tr>
+            <td width="200px" style="background:#8bc34a;"><b>@Html.ActionLink("HOME", "Index", "User")</b></td>
+            <td width="200px" style="background:#8bc34a"><b>@Html.ActionLink("USER REGISTRATION", "SaveUser", "User")</b></td>
+            <td width="200px" style="background:#8bc34a"><b>@Html.ActionLink("CHANGE PASSWORD", "ChangePassword", "User")</b></td>
+            <td width="200px" style="background:#8bc34a"><b>@Html.ActionLink("CREATE ASSESSMENT", "CreateAssessment", "Assessment")</b></td>
+            <td width="200px" style="background:#8bc34a"><b>@Html.ActionLink("CREATE CASE STUDY", "CreateContent", "Assessment")</b></td>
+        </tr>
+    </table>
+</div>
+ *@
+
+<div style="align-items:center;color:brown;">
+    <center>
+        <h4>WELCOME TO APPRIASAL MANAGMENT SYSTEM</h4>
+
+        <div style="color:forestgreen;font-size:xx-large;background:#ff9800;width:200px;"><b>@userName</b></div>
+            @* @{
+                // if (Convert.ToString(TempData["UserName"]) != "")
+                // {
+                //     @TempData["UserName"]
+                //     ;
+                // }
+            } *@
+       
+    </center>
+</div>

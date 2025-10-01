@@ -1,0 +1,83 @@
+﻿@model DL_ApprSystem.Model.UserDetail
+
+@{
+
+    Layout = "~/Views/Shared/_ArrLayout.cshtml";
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>SaveUser</title>
+</head>
+<body>
+
+    <center style="font-display:block;text-underline-position:from-font;color:darkred;">
+        <h4>USER REGISTRATION PAGE</h4>
+    </center>
+    <hr />
+    <center>
+    <div class="row" style="align-items:center;border:thin;color:blueviolet;">
+        <div class="col-md-4" style="align-content:center;">
+            <form asp-action="SaveUser">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <div class="form-group">
+                    <label asp-for="UserID" class="control-label"></label>
+                    <input asp-for="UserID" class="form-control" />
+                    <span asp-validation-for="UserID" class="text-danger"></span>
+                </div>
+                <br />
+                <div class="form-group">
+                    <label asp-for="Password" class="control-label"></label>
+                    <input asp-for="Password" class="form-control" />
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+                <br />
+                <div class="form-group">
+                    <label asp-for="Name" class="control-label"></label>
+                    <input asp-for="Name" class="form-control" />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+                <br />
+                <div class="form-group">
+                    <label asp-for="EmpID" class="control-label"></label>
+                    <input asp-for="EmpID" class="form-control" />
+                    <span asp-validation-for="EmpID" class="text-danger"></span>
+                </div><br />
+                <div class="form-group">
+                    <label asp-for="Email" class="control-label"></label>
+                    <input asp-for="Email" class="form-control" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div><br />
+              
+
+                <div class="form-group">
+                    <label asp-for="RoleID" class="control-label">Role</label>
+                    <select asp-for="RoleID" asp-items="ViewBag.RoleList" class="form-control"></select>
+                    <span asp-validation-for="RoleID" class="text-danger"></span>
+                </div>
+                <br />
+
+                <div class="form-group form-check">
+                    <label class="form-check-label">
+                        <input class="form-check-input" asp-for="IsActive" checked="true" /> @Html.DisplayNameFor(model => model.IsActive)
+                    </label>
+                </div>
+                <br />
+                <div class="form-group">
+                    <input type="submit" value="SUBMIT" size="100" class="btn btn-success" />
+                </div>
+                <br />
+                
+                <div style="color:green;">@ViewBag.mesaage</div>
+                <div style="color:red;">@ViewBag.Error</div>
+            </form>
+        </div>
+    </div>
+    </center>
+
+
+</body>
+</html>

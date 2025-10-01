@@ -1,0 +1,95 @@
+﻿@model DL_ApprSystem.Model.ViewModel.AssessmentDetailViewModel
+
+@{
+    ViewData["Title"] = "CreateAssessment";
+    Layout = "~/Views/Shared/_ArrLayout.cshtml";
+    //var assessmentlst = ViewBag.assessmentlst as IEnumerable<DL_ApprSystem.Model.AssessmentDetail>;
+}
+
+
+<center style="font-display:block;text-underline-position:from-font;color:darkred;">
+    <h2>@(Model.assessmentDetail.AssessmentID == 0 ? "CREATE ASSESSMENT" : "UPDATE ASSESSMENT")</h2>
+</center>
+
+
+<hr />
+<center>
+    <div class="row" style="align-items:center;border:thin;">
+        <div class="col-md-4" style="align-content:center;color:darkblue;">
+            <form asp-action="CreateAssessment" asp-controller="Assessment" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                @* Hidden field *@
+                <input asp-for="assessmentDetail.AssessmentID" type="hidden" />
+
+                <div class="form-group">
+                    <label asp-for="assessmentDetail.AsssessmentName" class="control-label"></label>
+                    <input asp-for="assessmentDetail.AsssessmentName" class="form-control" />
+                    <span asp-validation-for="assessmentDetail.AsssessmentName" class="text-danger"></span>
+                </div>
+                <br />
+                <div class="form-group">
+                    <label asp-for="assessmentDetail.AssmtDate" class="control-label"></label>
+                    <input asp-for="assessmentDetail.AssmtDate" class="form-control" />
+                    <span asp-validation-for="assessmentDetail.AssmtDate" class="text-danger"></span>
+                </div>
+                <br />
+                <div class="form-group">
+                    <label asp-for="assessmentDetail.Description" class="control-label"></label>
+                    <textarea asp-for="assessmentDetail.Description" class="form-control" cols="30" rows="2"></textarea>
+                    <span asp-validation-for="assessmentDetail.Description" class="text-danger"></span>
+                </div>
+                <br />
+                <div class="form-group form-check">
+                    <label class="form-check-label">
+                        <input class="form-check-input" asp-for="assessmentDetail.IsActive"/> @Html.DisplayNameFor(model => model.assessmentDetail.IsActive)
+                    </label>
+                </div>
+                <br />
+                <div class="form-group">
+                    <input type="submit" value="SUBMIT" class="btn btn-primary" />
+                </div>
+                <br />
+
+                <div style="color:red;">@ViewBag.Error</div>
+                @if (TempData["Success"] != null)
+                {
+                    <div class="alert alert-success">
+                        <div style="color:green;">
+                            @TempData["Success"]
+                        </div>
+                    </div>
+                }
+            </form>
+
+            <hr />
+            <h3>Assessment List</h3>
+            @if (Model.assessmentlist != null && Model.assessmentlist.Any())
+            {
+                <table border="1" cellspacing="2" cellpadding="2">
+                    <tr>
+                        <th>AsssessmentID</th>
+                        <th>AsssessmentName</th>
+                        <th>AssmtDate</th>
+                        <th>Description</th>
+                        <th>IsActive</th>
+                    </tr>
+                    @foreach (var item in Model.assessmentlist)
+                    {
+                        <tr>
+                            <td>@item.AssessmentID</td>
+                            <td>@item.AsssessmentName</td>
+                            <td>@item.AssmtDate.ToShortDateString()</td>
+                            <td>@item.Description</td>
+                            <td>@item.IsActive</td>
+                            <td>
+                                @Html.ActionLink("Edit Assessment", "CreateAssessment", new { assessmentid = item.AssessmentID })
+                            </td>
+                        </tr>
+                    }
+                </table>
+            }
+        </div>
+
+    </div>
+</center>
+
